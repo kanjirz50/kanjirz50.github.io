@@ -1,3 +1,521 @@
----
-layout: resume_ja
----
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>高橋寛治 — ソフトウェアエンジニア</title>
+  <meta name="description" content="高橋寛治（Kanji Takahashi）のプロフィールページ。ソフトウェアエンジニア。外部発表のリンクと公開リポジトリ。">
+  <link rel="canonical" href="https://kanjirz50.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="高橋寛治 — ソフトウェアエンジニア">
+  <meta property="og:description" content="高橋寛治（Kanji Takahashi）のプロフィールページ。外部発表のリンクと公開リポジトリ。">
+  <meta property="og:url" content="https://kanjirz50.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "高橋寛治",
+    "alternateName": "Kanji Takahashi",
+    "jobTitle": "ソフトウェアエンジニア",
+    "url": "https://kanjirz50.github.io/",
+    "sameAs": [
+      "https://github.com/kanjirz50",
+      "https://x.com/kanji250tr",
+      "https://www.linkedin.com/in/kanji-takahashi-5186aa119"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #f1f0eb;
+      --ink: #18181b;
+      --ink-secondary: #4a4a52;
+      --ink-muted: #71717a;
+      --border: #e4e4de;
+      --accent: #0f5c6e;
+      --accent-underline: rgba(15, 92, 110, 0.35);
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --surface: #1a1c20;
+        --ink: #ececef;
+        --ink-secondary: #b4b4bd;
+        --ink-muted: #848490;
+        --border: #27282e;
+        --accent: #67b8c9;
+        --accent-underline: rgba(103, 184, 201, 0.4);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(2.75rem, 8vh, 5.25rem) clamp(1.25rem, 5vw, 2rem) clamp(3rem, 7vh, 4.5rem);
+    }
+
+    /* Header */
+    .profile-header {
+      padding-bottom: clamp(2rem, 5vw, 2.75rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.9rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.6vw, 2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      font-feature-settings: "palt" 1;
+    }
+
+    .name-en {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .role {
+      margin: 0.45rem 0 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .bio {
+      margin: 1rem 0 0;
+      max-width: 60ch;
+      color: var(--ink-secondary);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 0.24em;
+      text-decoration-thickness: 1px;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .ext {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78em;
+      color: var(--ink-muted);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    a:hover .ext,
+    a:focus-visible .ext {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: clamp(2.25rem, 5.5vw, 3.25rem);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-feature-settings: "palt" 1;
+    }
+
+    .section-en {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Talks & Publications */
+    .empty-note {
+      margin: 0.25rem 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .entry-list,
+    .repo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.25rem 1.25rem;
+      margin-inline: -0.75rem;
+      padding: 0.7rem 0.75rem;
+      border-radius: 6px;
+      transition: background-color 0.16s ease;
+    }
+
+    .entry:hover {
+      background: var(--surface);
+    }
+
+    .entry-date {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.15rem;
+    }
+
+    .entry-title {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.22em;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    .entry-title:hover,
+    .entry-title:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent-underline);
+    }
+
+    .entry-meta {
+      margin: 0.2rem 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Repositories */
+    .repo {
+      display: block;
+      margin-inline: -0.75rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .repo:hover,
+    .repo:focus-visible {
+      background: var(--surface);
+    }
+
+    .repo-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .repo-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      font-family: var(--mono);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: color 0.16s ease;
+    }
+
+    .repo:hover .repo-name,
+    .repo:focus-visible .repo-name {
+      color: var(--accent);
+    }
+
+    .repo-lang {
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .repo-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .section-more {
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .section-more a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 0.24em;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    .section-more a:hover,
+    .section-more a:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: clamp(3rem, 7vw, 4.5rem);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 560px) {
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+
+      .entry-date {
+        padding-top: 0;
+      }
+
+      .repo-head {
+        flex-wrap: wrap;
+        gap: 0.15rem 0.6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: transparent;
+        --ink: #111111;
+        --ink-secondary: #333333;
+        --ink-muted: #555555;
+        --border: #d4d4d4;
+        --accent: #111111;
+      }
+
+      body {
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+
+      .ext {
+        display: none;
+      }
+
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.82em;
+        color: var(--ink-muted);
+        word-break: break-all;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="profile-header">
+      <div class="name-row">
+        <h1>高橋寛治</h1>
+        <span class="name-en" lang="en">Kanji Takahashi</span>
+      </div>
+      <p class="role">ソフトウェアエンジニア</p>
+      <p class="bio">自然言語処理などの研究経験を持つソフトウェアエンジニア。外部発表のリンクと公開リポジトリをまとめています。</p>
+      <nav class="social-links" aria-label="外部リンク">
+        <a id="link-github" href="https://github.com/kanjirz50" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+        <a id="link-x" href="https://x.com/kanji250tr" rel="noopener noreferrer">X<span class="ext" aria-hidden="true">↗</span></a>
+        <a id="link-linkedin" href="https://www.linkedin.com/in/kanji-takahashi-5186aa119" rel="noopener noreferrer">LinkedIn<span class="ext" aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <section id="talks" aria-labelledby="heading-talks">
+      <div class="section-head">
+        <h2 id="heading-talks">外部発表</h2>
+        <span class="section-en" lang="en">Talks &amp; Publications</span>
+      </div>
+      <p class="empty-note">外部発表・登壇資料のリンクは順次追記予定です。</p>
+      <!-- 発表を追加する際は上の empty-note を削除し、以下のリストを有効化してください
+      <ol class="entry-list">
+        <li class="entry">
+          <time class="entry-date" datetime="2026-01">2026.01</time>
+          <div class="entry-body">
+            <a class="entry-title" href="https://example.com" rel="noopener noreferrer">発表タイトル<span class="ext" aria-hidden="true">↗</span></a>
+            <p class="entry-meta">学会・カンファレンス名</p>
+          </div>
+        </li>
+      </ol>
+      -->
+    </section>
+
+    <section id="repositories" aria-labelledby="heading-repositories">
+      <div class="section-head">
+        <h2 id="heading-repositories">リポジトリ</h2>
+        <span class="section-en" lang="en">Repositories</span>
+      </div>
+      <ul class="repo-list">
+        <li>
+          <a id="repo-vnlp-outline" class="repo" href="https://github.com/kanjirz50/vnlp-outline" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">vnlp-outline<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Resources</span>
+            </div>
+            <p class="repo-desc">ベトナム語自然言語処理に関するツール・言語資源・手法のまとめ。</p>
+          </a>
+        </li>
+        <li>
+          <a id="repo-rake-ja" class="repo" href="https://github.com/kanjirz50/rake-ja" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">rake-ja<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Python</span>
+            </div>
+            <p class="repo-desc">日本語テキスト向け Rapid Automatic Keyword Extraction (RAKE) の実装。</p>
+          </a>
+        </li>
+        <li>
+          <a id="repo-termextract" class="repo" href="https://github.com/kanjirz50/termextract" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">termextract<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Python</span>
+            </div>
+            <p class="repo-desc">専門用語抽出アルゴリズムの実装。</p>
+          </a>
+        </li>
+        <li>
+          <a id="repo-restore-tonemark" class="repo" href="https://github.com/kanjirz50/restore-tonemark" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">restore-tonemark<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Python</span>
+            </div>
+            <p class="repo-desc">ベトナム語テキストの声調記号（ダイアクリティカルマーク）復元ツール。</p>
+          </a>
+        </li>
+        <li>
+          <a id="repo-viet-svm" class="repo" href="https://github.com/kanjirz50/viet-morphological-analysis-svm" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">viet-morphological-analysis-svm<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Python</span>
+            </div>
+            <p class="repo-desc">SVM ベースのベトナム語形態素解析器。</p>
+          </a>
+        </li>
+        <li>
+          <a id="repo-janlp" class="repo" href="https://github.com/kanjirz50/janlp" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">janlp<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Python</span>
+            </div>
+            <p class="repo-desc">日本語自然言語処理向けの前処理スクリプト集。</p>
+          </a>
+        </li>
+        <li>
+          <a id="repo-web-nlp-interface" class="repo" href="https://github.com/kanjirz50/web-nlp-interface" rel="noopener noreferrer">
+            <div class="repo-head">
+              <span class="repo-name">web-nlp-interface<span class="ext" aria-hidden="true">↗</span></span>
+              <span class="repo-lang">Python</span>
+            </div>
+            <p class="repo-desc">自然言語処理の研究成果を Web デモとして公開するためのテンプレート。</p>
+          </a>
+        </li>
+      </ul>
+      <p class="section-more">
+        <a id="link-all-repos" href="https://github.com/kanjirz50?tab=repositories" rel="noopener noreferrer">GitHub ですべてのリポジトリを見る<span class="ext" aria-hidden="true">↗</span></a>
+      </p>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Kanji Takahashi</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,24 +1,98 @@
----
-permalink: /404.html
----
 <!DOCTYPE html>
-<html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>404 — 高橋寛治</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --ink: #18181b;
+      --ink-secondary: #4a4a52;
+      --ink-muted: #71717a;
+      --border: #e4e4de;
+      --accent: #0f5c6e;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
 
-  {% include head.html %}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --ink: #ececef;
+        --ink-secondary: #b4b4bd;
+        --ink-muted: #848490;
+        --border: #27282e;
+        --accent: #67b8c9;
+      }
+    }
 
-  <body class="theme-{% if site.resume_theme %}{{ site.resume_theme }}{% endif %}">
-    <div class="wrapper" itemscope itemtype="http://schema.org/Person">
-      <p>404 File not found</p>
-      <a href="/"><p>Please go to http://www.takahashikanji.com/</p></a>
+    * { box-sizing: border-box; }
 
-      <footer class="page-footer">
-        <!-- <p class="footer-line">This template is made by <a href="http://twitter.com/jglovier">@jglovier</a>. Fork me on <a href="https://github.com/jglovier/resume-template">GitHub</a>.</p> -->
-        <p class="footer-line">(C) 2016 Kanji Takahashi</p>
-      </footer>
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding: 2rem 1.25rem;
+    }
 
-    </div>
+    main {
+      width: 100%;
+      max-width: 480px;
+    }
 
-  </body>
+    .code {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
 
+    h1 {
+      margin: 0.35rem 0 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      color: var(--ink-secondary);
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 0.24em;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">404 NOT FOUND</p>
+    <h1>ページが見つかりませんでした</h1>
+    <p>お探しのページは移動または削除された可能性があります。</p>
+    <a id="link-home" href="/">トップページへ戻る</a>
+  </main>
+</body>
 </html>
-
